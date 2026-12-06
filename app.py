@@ -140,7 +140,7 @@ if source is not None:
 
             st.subheader("1. Predictions per clip")
             show = res[["clip", "start_min", "predicted_emotion", "confidence", "transcript"]]
-            st.dataframe(show, width="stretch", height=300)
+            st.dataframe(show, width="stretch", height=300, hide_index=True)
             st.download_button("Download predictions (CSV)", res.to_csv(index=False).encode("utf-8-sig"),
                                "emotion_predictions.csv", "text/csv")
 
@@ -160,8 +160,8 @@ if source is not None:
             nn = long[long.emotion != "neutral"].groupby(["bin", "minutes"], as_index=False)["share"].sum()
             st.altair_chart(alt.Chart(nn).mark_line(point=True, color="black").encode(
                 x=alt.X("minutes:N", sort=alt.EncodingSortField("bin"), title="minutes from the start"),
-                y=alt.Y("share:Q", title="non-neutral share", scale=alt.Scale(domain=[0, 1])),
-                tooltip=["minutes", alt.Tooltip("share:Q", format=".0%")]).properties(height=200, title="Non-neutral share"),
+                y=alt.Y("share:Q", title="non-neutral share", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%")),
+                tooltip=["minutes", alt.Tooltip("share:Q", format=".0%")]).properties(height=320, title="Non-neutral share of clips (all emotions except neutral)"),
                 width="stretch")
 
             st.subheader("3. Per-clip emotion timeline")
